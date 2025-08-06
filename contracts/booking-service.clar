@@ -106,9 +106,9 @@
 (define-private (is-contract-owner)
   (is-eq tx-sender CONTRACT-OWNER))
 
-(define-private (get-time-slot-key (block-height uint))
+(define-private (get-time-slot-key (block-num uint))
   ;; Round down to nearest hour boundary
-  (/ block-height BLOCKS-PER-HOUR))
+  (/ block-num BLOCKS-PER-HOUR))
 
 (define-private (validate-time-slot (start-block uint) (duration uint))
   (and
@@ -169,7 +169,7 @@
                      (is-slot-free room-id (+ start-slot u4))
                      (is-slot-free room-id (+ start-slot u5))
                      (is-slot-free room-id (+ start-slot u6))
-                     (is-slot-free room-id (+ start-slot u7))))))))))
+                     (is-slot-free room-id (+ start-slot u7)))))))))))
 
 (define-private (reserve-all-slots (room-id uint) (booking-id uint) (start-slot uint) (duration uint))
   (begin
@@ -360,8 +360,8 @@
 (define-read-only (get-current-time-slot)
   (get-time-slot-key stacks-block-height))
 
-(define-read-only (blocks-to-time-slot (block-height uint))
-  (get-time-slot-key block-height))
+(define-read-only (blocks-to-time-slot (block-num uint))
+  (get-time-slot-key block-num))
 
 (define-read-only (time-slot-to-blocks (time-slot uint))
   (* time-slot BLOCKS-PER-HOUR))
